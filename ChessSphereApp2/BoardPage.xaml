@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ChessSphereApp2.BoardPage"
+             BackgroundColor="#1A1A2E"
+             Title="Шахматная доска">
+
+    <Grid RowDefinitions="Auto, *, Auto" Padding="20">
+
+        <Label Grid.Row="0" x:Name="PositionTitle" Text="Загрузка..."
+               TextColor="White" FontSize="22" FontAttributes="Bold"
+               HorizontalOptions="Center" Margin="0,0,0,20"/>
+
+        <Border Grid.Row="1" Stroke="#A855F7" StrokeThickness="2"
+                HorizontalOptions="Center" VerticalOptions="Center"
+                WidthRequest="320" HeightRequest="320">
+            <Grid x:Name="ChessBoardGrid" RowDefinitions="*,*,*,*,*,*,*,*" ColumnDefinitions="*,*,*,*,*,*,*,*"/>
+        </Border>
+
+        <Button Grid.Row="2" Text="Вернуться в библиотеку"
+                BackgroundColor="#A855F7" TextColor="White"
+                CornerRadius="20" Margin="0,20,0,0" Clicked="OnBackButtonClicked"/>
+    </Grid>
+</ContentPage>

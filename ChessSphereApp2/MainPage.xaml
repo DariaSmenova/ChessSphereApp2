@@ -1,0 +1,37 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ChessSphereApp2.MainPage"
+             BackgroundColor="#1A1A2E">
+
+    <Grid RowDefinitions="Auto, *, Auto" Padding="15">
+
+        <VerticalStackLayout Grid.Row="0" Spacing="5" Margin="0,10,0,15">
+            <Label Text="Chess Sphere" TextColor="#A855F7" FontSize="28" FontAttributes="Bold" HorizontalOptions="Center"/>
+            <Label Text="Библиотека позиций" TextColor="White" FontSize="16" HorizontalOptions="Center"/>
+        </VerticalStackLayout>
+
+        <CollectionView Grid.Row="1" x:Name="PositionsList">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Margin="0,5" Padding="15" CornerRadius="10" BackgroundColor="#2D2D44" BorderColor="#A855F7">
+                        <Grid ColumnDefinitions="*, Auto">
+                            <VerticalStackLayout Grid.Column="0" Spacing="2">
+                                <Label Text="{Binding Name}" TextColor="White" FontSize="18" FontAttributes="Bold"/>
+                                <Label Text="{Binding Category}" TextColor="#A855F7" FontSize="14"/>
+                                <Label Text="{Binding FenString}" TextColor="Gray" FontSize="12" LineBreakMode="TailTruncation"/>
+                            </VerticalStackLayout>
+                            <Button Grid.Column="1" Text="▶" BackgroundColor="#A855F7" TextColor="White"
+                                    WidthRequest="50" HeightRequest="50" CornerRadius="25"
+                                    VerticalOptions="Center" Clicked="OnPositionClicked" CommandParameter="{Binding .}"/>
+                        </Grid>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Button Grid.Row="2" Text="Вставить FEN"
+                BackgroundColor="#A855F7" TextColor="White"
+                CornerRadius="20" Margin="0,10,0,0" Clicked="OnFenButtonClicked"/>
+    </Grid>
+</ContentPage>
